@@ -52,8 +52,18 @@ def generate_launch_description():
         }],
         output='screen'
     )
+    camera_bridge_node = Node(
+        package='ros_gz_bridge',
+        executable='parameter_bridge',
+        name='camera_bridge',
+        arguments=[
+            '/overhead_camera/image_raw@sensor_msgs/msg/Image[ignition.msgs.Image'
+        ],
+        output='screen'
+    )
 
     return LaunchDescription([
         gz_sim,
         bridge,
+        camera_bridge_node
     ])
