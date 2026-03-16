@@ -1,0 +1,121 @@
+<?xml version="1.0" ?>
+<sdf version="1.8">
+  <model name="conveyor_belt">
+
+    <model name="conveyor_frame">
+    <self_collide>true</self_collide>
+    <pose>0 0 0 0 0 0</pose>
+    <include merge="true">
+      <uri>package://aqcs_description/models/conveyor_frame</uri>
+    </include>
+    </model>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!--  BELT SLATS (10 independent models, each with own prismatic joint) -->
+  <!--                                                                    -->
+  <!--  Each slat:                                                        -->
+  <!--    size      : 0.08 (X) × 0.44 (Y) × 0.02 (Z)                    -->
+  <!--    initial Z : 0.29  (bottom=0.28, top=0.30)                      -->
+  <!--    initial X : 0.04 + i*0.10  (i = 0..9)                          -->
+  <!--    joint     : prismatic along world-X, parent=world               -->
+  <!--    color     : alternating dark/medium grey                        -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+
+  <!-- ── SLAT 0  (x=0.04) ── -->
+  <model name="slat_0">
+    <pose>0.04 0 0.29 0 0 0</pose>
+    <include merge="true">
+      <uri>package://aqcs_description/models/slat</uri>
+    </include>
+    <joint name="slat_0_joint" type="prismatic">
+      <parent>world</parent><child>link</child>
+      <axis><xyz>1 0 0</xyz>
+        <limit><lower>-1e9</lower><upper>1e9</upper><effort>1e9</effort><velocity>10</velocity></limit>
+        <dynamics><damping>0</damping><friction>0</friction></dynamics>
+      </axis>
+    </joint>
+  </model>
+
+  <!-- ── SLAT 1  (x=0.14) ── -->
+  <model name="slat_1">
+    <pose>0.14 0 0.29 0 0 0</pose>
+    <include merge="true"><uri>package://aqcs_description/models/slat</uri></include>
+    <joint name="slat_1_joint" type="prismatic"><parent>world</parent><child>link</child>
+      <axis><xyz>1 0 0</xyz><limit><lower>-1e9</lower><upper>1e9</upper><effort>1e9</effort><velocity>10</velocity></limit></axis>
+    </joint>
+  </model>
+
+  <!-- ── SLAT 2  (x=0.24) ── -->
+  <model name="slat_2">
+    <pose>0.24 0 0.29 0 0 0</pose>
+    <include merge="true"><uri>package://aqcs_description/models/slat</uri></include>
+    <joint name="slat_2_joint" type="prismatic"><parent>world</parent><child>link</child>
+      <axis><xyz>1 0 0</xyz><limit><lower>-1e9</lower><upper>1e9</upper><effort>1e9</effort><velocity>10</velocity></limit></axis>
+    </joint>
+  </model>
+
+  <!-- ── SLAT 3  (x=0.34) ── -->
+  <model name="slat_3">
+    <pose>0.34 0 0.29 0 0 0</pose>
+    <include merge="true"><uri>package://aqcs_description/models/slat</uri></include>
+    <joint name="slat_3_joint" type="prismatic"><parent>world</parent><child>link</child>
+      <axis><xyz>1 0 0</xyz><limit><lower>-1e9</lower><upper>1e9</upper><effort>1e9</effort><velocity>10</velocity></limit></axis>
+    </joint>
+  </model>
+
+  <!-- ── SLAT 4  (x=0.44) ── -->
+  <model name="slat_4">
+    <pose>0.44 0 0.29 0 0 0</pose>
+    <include merge="true"><uri>package://aqcs_description/models/slat</uri></include>
+    <joint name="slat_4_joint" type="prismatic"><parent>world</parent><child>link</child>
+      <axis><xyz>1 0 0</xyz><limit><lower>-1e9</lower><upper>1e9</upper><effort>1e9</effort><velocity>10</velocity></limit></axis>
+    </joint>
+  </model>
+
+  <!-- ── SLAT 5  (x=0.54) ── -->
+  <model name="slat_5">
+    <pose>0.54 0 0.29 0 0 0</pose>
+    <include merge="true"><uri>package://aqcs_description/models/slat</uri></include>
+    <joint name="slat_5_joint" type="prismatic"><parent>world</parent><child>link</child>
+      <axis><xyz>1 0 0</xyz><limit><lower>-1e9</lower><upper>1e9</upper><effort>1e9</effort><velocity>10</velocity></limit></axis>
+    </joint>
+  </model>
+
+  <!-- ── SLAT 6  (x=0.64) ── -->
+  <model name="slat_6">
+    <pose>0.64 0 0.29 0 0 0</pose>
+    <include merge="true"><uri>package://aqcs_description/models/slat</uri></include>
+    <joint name="slat_6_joint" type="prismatic"><parent>world</parent><child>link</child>
+      <axis><xyz>1 0 0</xyz><limit><lower>-1e9</lower><upper>1e9</upper><effort>1e9</effort><velocity>10</velocity></limit></axis>
+    </joint>
+  </model>
+
+  <!-- ── SLAT 7  (x=0.74) ── -->
+  <model name="slat_7">
+    <pose>0.74 0 0.29 0 0 0</pose>
+    <include merge="true"><uri>package://aqcs_description/models/slat</uri></include>
+    <joint name="slat_7_joint" type="prismatic"><parent>world</parent><child>link</child>
+      <axis><xyz>1 0 0</xyz><limit><lower>-1e9</lower><upper>1e9</upper><effort>1e9</effort><velocity>10</velocity></limit></axis>
+    </joint>
+  </model>
+
+  <!-- ── SLAT 8  (x=0.84) ── -->
+  <model name="slat_8">
+    <pose>0.84 0 0.29 0 0 0</pose>
+    <include merge="true"><uri>package://aqcs_description/models/slat</uri></include>
+    <joint name="slat_8_joint" type="prismatic"><parent>world</parent><child>link</child>
+      <axis><xyz>1 0 0</xyz><limit><lower>-1e9</lower><upper>1e9</upper><effort>1e9</effort><velocity>10</velocity></limit></axis>
+    </joint>
+  </model>
+
+  <!-- ── SLAT 9  (x=0.94) ── -->
+  <model name="slat_9">
+    <pose>0.94 0 0.29 0 0 0</pose>
+    <include merge="true"><uri>package://aqcs_description/models/slat</uri></include>
+    <joint name="slat_9_joint" type="prismatic"><parent>world</parent><child>link</child>
+      <axis><xyz>1 0 0</xyz><limit><lower>-1e9</lower><upper>1e9</upper><effort>1e9</effort><velocity>10</velocity></limit></axis>
+    </joint>
+  </model>
+    </model>
+</sdf>

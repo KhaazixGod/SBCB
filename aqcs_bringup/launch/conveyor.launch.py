@@ -52,6 +52,7 @@ def generate_launch_description():
         }],
         output='screen'
     )
+    # Bridge ROS topics and Gazebo messages for establishing communication
     camera_bridge_node = Node(
         package='ros_gz_bridge',
         executable='parameter_bridge',
